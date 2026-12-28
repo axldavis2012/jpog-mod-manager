@@ -1,0 +1,113 @@
+controller.cpp
+dinput8.def : warning LNK4222: exported symbol 'DllCanUnloadNow' should not be assigned an ordinal
+dinput8.def : warning LNK4222: exported symbol 'DllGetClassObject' should not be assigned an ordinal
+dinput8.def : warning LNK4222: exported symbol 'DllRegisterServer' should not be assigned an ordinal
+dinput8.def : warning LNK4222: exported symbol 'DllUnregisterServer' should not be assigned an ordinal
+   Creating library controller.lib and object controller.exp
+tests.cpp
+PASS: Neutral controller releases controls
+PASS: Stick deadzone prevents drift
+PASS: Movement directions
+PASS: Analog endpoints and Y direction
+PASS: Camera modifier and precision
+PASS: Face buttons map to game actions
+PASS: Independent trigger zoom
+PASS: Custom binding
+PASS: JWE right stick always orbits using native mouse modifier
+PASS: Pointer mode moves the native cursor without rotating the camera
+PASS: Pointer mode A clicks without holding camera rotation
+PASS: Menu right stick moves pointer and RT clicks
+PASS: X opens JPOG control/build menu without switching camera mode
+PASS: Neutral right stick releases orbit modifier
+PASS: Y opens tactical map via M binding
+PASS: Popup A/B confirm/cancel without click or camera zoom
+PASS: Menu D-pad navigates instead of moving the park camera
+PASS: Bumpers rotate placement selection
+PASS: Radial stick limits orbit diagonal speed
+PASS: Car steering/throttle excludes park zoom and fire
+PASS: Car brake excludes park zoom-out
+PASS: Helicopter trigger fires, Y lands, right stick aims without park controls
+PASS: Helicopter LT precision aiming
+PASS: Helicopter tools replace building shortcuts
+PASS: Vehicle neutral releases throttle, brakes and fire
+PASS: Automatic car detection from deepest active state
+PASS: Automatic helicopter flight detection
+PASS: Automatic helicopter aiming detection
+PASS: Pause/dialog overlay suppresses vehicle layout
+PASS: Cyclic state tree fails safely
+PASS: Unreadable game state fails safely
+PASS: Message popup detected independently of vehicle context
+PASS: Menu state detected for focus navigation
+PASS: Driving state does not acquire menu controls
+PASS: Held car accelerator cannot fire after context change
+PASS: Vehicle action enabled after trigger release and repress
+PASS: Select requests pause without opening a map
+PASS: Holding Select cannot toggle pause repeatedly
+PASS: Both bumpers request Undo without rotating placement
+PASS: Holding Undo chord cannot repeat deletion
+PASS: Select does not alter popup-owned pause
+PASS: Select can release tools pause when the game reports menu context
+PASS: Y requests Mods in game menus
+PASS: Holding Y cannot repeatedly toggle Mods
+PASS: Y retains its park-map role outside game menus
+PASS: Stick click plus Y opens Mods from park without opening map
+PASS: Held gameplay Mods chord cannot repeat
+PASS: Hammond features-only mode preserves Y and cannot request Mods
+PASS: 32-bit DLL loads
+PASS: DirectInput8Create
+PASS: DllCanUnloadNow
+PASS: DllGetClassObject
+PASS: DllRegisterServer
+PASS: DllUnregisterServer
+PASS: GetdfDIJoystick
+System keyboard baseline HRESULT: 0x00000000
+PASS: Forwarded ANSI DirectInput creation
+Keyboard HRESULT: 0x00000000
+PASS: Keyboard wrapper
+PASS: Keyboard standard format
+PASS: Mouse wrapper
+PASS: Mouse standard format
+PASS: Unacquired keyboard error preserved
+PASS: Unacquired mouse error preserved
+PASS: COM device lifetimes
+PASS: Forwarded Unicode DirectInput creation
+PASS: Unicode device wrapper
+PASS: Legacy mouse format
+All controller mapping and DirectInput smoke tests passed.
+tests_hooks.cpp
+PASS: Forwarding thunk preserves COM this and arguments
+PASS: Keyboard layout recognized
+PASS: Virtual key merged into state
+PASS: State read preserves buffered press and peek
+PASS: Buffered press consumed once
+PASS: Held key produces no repeated transition
+PASS: Disconnect or neutral releases held button
+PASS: Controller release preserves physical held key
+PASS: Foreground guard suppresses virtual state
+PASS: Focus loss discards pending synthetic input
+PASS: Physical buffered event has priority at capacity
+PASS: Synthetic event retained for next read
+PASS: Custom formats pass through without offset assumptions
+PASS: Proxy lifetime cleaned up
+PASS: Mouse layout recognized
+PASS: Normal gameplay keeps its original mouse capture flags
+PASS: Test mode requests a mouse that can leave the game window
+PASS: Mouse click merged
+PASS: Mouse click buffered
+PASS: Mouse click released
+PASS: Controller click reaches HUD handler and is consumed before game state
+PASS: Consumed controller HUD click does not leak into buffered game input
+PASS: Controller HUD button release reaches handler
+PASS: Physical mouse still reaches HUD handler and is consumed
+PASS: Pointer motion reaches native GUI without duplicate relative motion
+PASS: Camera motion remains relative and bypasses native cursor
+PASS: Menu thread only queues mouse release and cursor handoff
+PASS: Game input thread releases the captured physical mouse
+PASS: Cursor handoff runs once on the game input thread
+PASS: Repeated menu ticks do not repeatedly unacquire the mouse
+PASS: Game cannot recapture the mouse while configuring mods
+PASS: Menu thread queues cursor restoration without native GUI calls
+PASS: Game input can resume after closing Mods
+PASS: Game input thread restores the cursor when returning from Mods
+All synthetic input integration tests passed.
+tests_context.cpp

@@ -1,0 +1,146 @@
+JPOG CONTROLLER AND HUD - RELEASE CANDIDATE, NOT YET GAMEPLAY APPROVED
+
+WHAT THIS DOES
+Adds XInput controller mappings, icon-only Pause/Undo controls, a Mods
+configuration panel, and optional adaptive park admission pricing.
+The HUD uses an overlay connected to game input. It is not a replacement
+engine or a fully native JWE interface. Vehicle controls translate into
+JPOG's existing keyboard/mouse actions rather than new analog physics.
+
+INSTALLATION
+1. Close Jurassic Park: Operation Genesis.
+2. Find the folder containing SimJP.exe. Back up any existing files with
+   the same names as this package before installing. In particular, do not
+   overwrite another mod's dinput8.dll without checking compatibility.
+3. Copy this package's game files and JPOGHUD folder beside SimJP.exe.
+   The DLLs must sit beside the executable, not inside Data or Mods.
+4. Launch JPOGPlay.exe. It starts the existing game with its correct working
+   directory and suppresses its console window. No executable patch needed.
+5. Connect an Xbox-compatible XInput controller. Ordinary keyboard and mouse
+   remain available. The controller affects only the foreground game.
+
+Package layout beside SimJP.exe:
+  dinput8.dll
+  JPOGModMenu.dll
+  JPOGTools.dll
+  JPOGPlay.exe
+  JPOGController.ini
+  JPOGTools.ini
+  JPOGHUD/pause.png, resume.png, undo.png, mods.png
+
+ReShade is not bundled. Keep your existing graphics DLLs, shader folders,
+presets and ReShade configuration. This package uses dinput8.dll, not d3d9.dll.
+Game files, saves, third-party animal mods, and display settings are not bundled.
+Original JPOG and Legacy Dream are the development targets; other versions
+and other DLL loaders are not yet verified.
+
+PARK CONTROLS
+Left stick: camera movement.
+Right stick: camera rotation by default.
+Click right stick: switch between camera rotation and pointer mode.
+Pointer mode: right stick moves the game's cursor; A clicks/selects.
+RT / LT: zoom in / out.
+A: left click/select.
+B: back/cancel.
+X: build/control menu (native B binding).
+Y: tactical map (requires the game's M binding to open its map).
+Start: regular game pause/options menu.
+Select / View: pause/resume park time through this mod.
+LB + RB: undo one supported recent placement.
+Hold left-stick click, press Y: open/close Mods from gameplay.
+LB / RB individually: rotate placement using native bracket bindings.
+D-pad: mapped native shortcuts; configure [Bindings] scan codes if needed.
+
+GAME MENUS AND POPUPS
+D-pad / left stick: keyboard-style navigation.
+A: Enter/confirm; B or Start: Escape/back.
+Right stick: pointer movement fallback.
+RT: pointer click in menus; popup A remains Enter confirmation.
+Y: open Mods from game menus.
+
+MODS CONFIGURATION PANEL
+D-pad / left stick: navigate controls/list rows.
+Bumpers or left/right: move between controls.
+A: activate a button or toggle a selected item.
+B or Start: close the panel.
+Right stick: scroll the report.
+Physical mouse: click controls normally. Game mouse capture is released while
+the panel is open and restored on returning to gameplay.
+The Mods icon appears on main/pause menus; the direct shortcut and F8 also
+provide gameplay access. Pause and Undo use artwork-only HUD buttons.
+
+KEYBOARD
+F6: park time pause/resume.
+F7: undo the last supported placement.
+F8: open/close Mods configuration.
+Escape: normal game menu. Existing game keyboard shortcuts still apply.
+
+VEHICLES
+Car: left stick steering, RT throttle, LT brake, right stick aim/look.
+Helicopter: left stick movement, right stick aim/look, RT action/fire,
+LT precision aim, Y land, X activate tool, bumpers native tool rotation.
+Helicopter D-pad up/down selects tranquilize/rescue; hold X for heal/lure.
+Vehicle B/Start leaves or opens the appropriate native menu.
+Context detection attempts to choose vehicle, park, menu or popup mappings.
+
+PAUSE AND UNDO
+Park-time pause is separate from opening the normal game menu. The mod
+releases only its own pause request; another dialog can still hold time.
+Undo stores one supported recent building or new path placement. No Redo.
+It does not reverse terrain edits or general park history. Building removal
+and refund were previously observed in-game. Corrected path Undo remains
+unverified in live gameplay. Use a disposable park when testing Undo.
+
+OPTIONAL AUTOMATIC ADMISSION PRICING
+Defaults OFF in this package. Enable/disable its checkbox in Mods.
+When enabled it samples guest count and capacity, lowers fees after sustained
+under-capacity attendance, and probes a higher fee after sustained fullness.
+Default timings: 3 simulation minutes observation, 5 minutes full, 30 minutes
+before retrying a failed increase. Fee changes default to increments of 10.
+It is an experimental feedback system, not a guarantee of maximum revenue
+or full attendance. Turning it off retains the current fee for manual control.
+Settings are in JPOGTools.ini. Telemetry=1 writes JPOGPricingTelemetry.csv
+beside the executable. Telemetry is local and disabled by default.
+
+MOD PACKAGE LIMITATIONS
+The panel lists ZIP filenames alphabetically and can record selected packages.
+This payload does NOT include the unfinished direct-ZIP virtual filesystem
+loader. It does not add species or load arbitrary ZIP contents by itself.
+Launcher reports and advanced package options require the separate mod-manager
+program; its extraction-based older build is not bundled or presented as the
+requested direct-ZIP runtime. Do not advertise those unfinished capabilities.
+
+TROUBLESHOOTING
+Restart after updating DLLs: a running game retains the old loaded build.
+If a controller is absent, check XInput support and ControllerIndex=-1.
+Deadzone, CursorSpeed, CameraSpeed and AimSpeed are configurable in
+JPOGController.ini. SyncCursor=0 and TestMouseMode=0 are intentional defaults.
+NativeHUDEnabled=0 keeps the unverified native-widget experiment disabled.
+Some controls require the game's original key bindings. This package does
+not overwrite options.ini, so custom key bindings may need adjustment.
+Do not run the old external JPOGPad mapper simultaneously.
+
+REMOVAL
+Close the game. Remove only the files supplied by this package and restore
+any same-named files you backed up before installation. Keep your own saves,
+ReShade files and other mods. No game Data files are installed by this payload.
+
+TEST STATUS
+Automated mapping, DirectInput forwarding, mouse-click routing, native cursor
+callback routing and focus-handoff checks pass. These checks use test devices
+and do not replace live controller/gameplay testing. Native cursor behavior,
+map access, reliable Mods access and path Undo still require live sign-off
+before this candidate is described as a working release.
+
+THIRD-PARTY NOTICE
+JPOGTools includes MinHook; its license is in LICENSES/MinHook.txt.
+This is an unofficial project, not affiliated with the original game owners.
+
+HAMMOND DREAM FEATURES-ONLY SETUP
+The bundled manager installs this mode when Hammond Dream is selected.
+It sets ModBrowserEnabled=0: no Mods button, F8 browser, or controller Mods
+shortcut. It keeps the shared HUD DLL for Pause/Undo and native cursor input.
+No ZIP loader, imported animal assets, or roster changes are installed.
+Use the manager Gameplay Settings button to turn admission pricing on/off.
+These DLL hooks are still a modification of the running game; compatibility
+with this total conversion is unverified until tested in its own park.

@@ -1,0 +1,154 @@
+<Window x:Class="JPOGModManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="JPOG Mod Manager" Height="1010" Width="1320" MinHeight="760" MinWidth="1080"
+        Icon="pack://application:,,,/assets/jpog-manager.ico" Background="#FF0D1512" Foreground="#FFE9EEE3" FontFamily="Segoe UI" WindowStartupLocation="CenterScreen">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,4,0">
+  <Grid Margin="18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <StackPanel Grid.Row="0" Margin="6,0,6,12">
+      <TextBlock Text="JURASSIC PARK  •  OPERATION GENESIS" FontSize="12" Foreground="#FFD2B06B" FontWeight="Bold"/>
+      <TextBlock Text="Mod Manager" FontSize="28" FontWeight="Bold" Foreground="#FFEAF1DF"/>
+      <TextBlock Text="Both games on one page. ZIP mods belong to Original JPOG; Legacy Dream runs its own folder per version with the controller, pause, undo and pricing add-ons." Foreground="#FFB7C6B8" Margin="0,3,0,0" TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <!-- Row 1: Original JPOG -->
+    <Border x:Name="OriginalCard" Grid.Row="1" Background="#FF1B2822" BorderBrush="#FF6F9259" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="1  •  Original JPOG" FontSize="19" FontWeight="Bold" Foreground="#FFB9DA96"/>
+            <TextBlock x:Name="OriginalStateText" Text="" Foreground="#FFB4C0B9" Margin="12,4,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Grid Grid.Row="1" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="OriginalPathBox" VerticalContentAlignment="Center" ToolTip="The folder that contains SimJP.exe for your original JPOG install."/>
+            <Button Grid.Column="1" Content="Browse…" Click="BrowseOriginal_Click"/>
+            <Button Grid.Column="2" Content="Save Path" Click="SavePaths_Click"/>
+          </Grid>
+          <WrapPanel Grid.Row="2" Margin="0,4,0,0">
+            <Button Content="Install / Update Controller + HUD" Click="InstallOriginalRuntime_Click"/>
+            <Button Content="Controller Guide" Click="ControllerGuide_Click"/>
+            <Button Content="Gameplay Settings" Click="GameplaySettingsOriginal_Click"/>
+            <Button Content="Preview Loader Set" Click="Preview_Click"/>
+            <Button Content="Restore Loader Files…" Click="Restore_Click"/>
+            <Button Content="Launch JPOG" Background="#FF547E42" FontWeight="Bold" Click="LaunchOriginal_Click"/>
+          </WrapPanel>
+          <TextBlock Grid.Row="3" TextWrapping="Wrap" Foreground="#FFB4C0B9" Margin="4,8,4,0" FontSize="11" Text="ZIP mods, load order and profiles are managed here and only here. JPOGMods applies the ticked set when you launch."/>
+        </Grid>
+
+        <Border Grid.Row="1" Background="#FF15201B" BorderBrush="#FF486447" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,10,0,0">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="145"/></Grid.RowDefinitions>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock Text="ZIP packages for Original JPOG" FontWeight="Bold" Foreground="#FFB9DA96" VerticalAlignment="Center"/>
+              <Button Grid.Column="1" Content="Add Mods…" Background="#FF547E42" Click="AddMods_Click"/>
+              <Button Grid.Column="2" Content="Open Selected" Click="OpenSelectedMod_Click"/>
+              <Button Grid.Column="3" Content="Open Mods Folder" Click="OpenModsFolder_Click"/>
+            </Grid>
+            <Grid Grid.Row="1" Margin="0,6,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <ComboBox x:Name="ProfileBox" IsEditable="True" IsTextSearchEnabled="False" ToolTip="Choose or type a profile name"/>
+              <Button Grid.Column="1" Content="Save Current" Click="SaveProfile_Click"/>
+              <Button Grid.Column="2" Content="Apply" Click="ApplyProfile_Click"/>
+              <Button Grid.Column="3" Content="↑" Width="42" Click="MoveUp_Click"/>
+              <Button Grid.Column="4" Content="↓" Width="42" Click="MoveDown_Click"/>
+            </Grid>
+            <TextBlock Grid.Row="2" Text="Tick to load a package. Double-click a row to open it in Explorer." Foreground="#FFB4C0B9" Margin="4,0,4,4" FontSize="11"/>
+            <ListView x:Name="PackagesList" Grid.Row="3" SelectionMode="Single" MouseDoubleClick="PackagesList_MouseDoubleClick" AllowDrop="True" DragOver="PackagesList_DragOver" Drop="PackagesList_Drop" PreviewMouseRightButtonDown="PackagesList_PreviewMouseRightButtonDown">
+              <ListView.ContextMenu>
+                <ContextMenu>
+                  <MenuItem Header="Open file location" Click="OpenSelectedMod_Click"/>
+                  <MenuItem Header="Enable / disable selected" Click="ToggleSelectedMod_Click"/>
+                </ContextMenu>
+              </ListView.ContextMenu>
+              <ListView.View><GridView>
+                <GridViewColumn Header="Enabled" Width="80"><GridViewColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding Enabled, Mode=OneWay}" Click="PackageEnabled_Click" HorizontalAlignment="Center"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                <GridViewColumn Header="ZIP package / application order" DisplayMemberBinding="{Binding FileName}" Width="430"/>
+                <GridViewColumn Header="Size" DisplayMemberBinding="{Binding SizeText}" Width="85"/>
+                <GridViewColumn Header="Modified" DisplayMemberBinding="{Binding ModifiedText}" Width="140"/>
+                <GridViewColumn Header="Status" DisplayMemberBinding="{Binding StatusText}" Width="360"/>
+              </GridView></ListView.View>
+            </ListView>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- Row 2: Legacy Dream -->
+    <Border x:Name="HammondCard" Grid.Row="2" Background="#FF211F18" BorderBrush="#FFB28A4F" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,12">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="2  •  The Legacy Dream — Hammond’s Dream Edition" FontSize="18" FontWeight="Bold" Foreground="#FFE2C58F"/>
+          <TextBlock x:Name="HammondStateText" Text="" Foreground="#FFE4C28D" Margin="12,4,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,8,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBox x:Name="HammondPathBox" VerticalContentAlignment="Center" ToolTip="Point at the Legacy Dream package folder (the one that holds the TLD folders) or at any single version folder."/>
+          <Button Grid.Column="1" Content="Browse…" Click="BrowseHammond_Click"/>
+          <Button Grid.Column="2" Content="Save Path" Click="SavePaths_Click"/>
+        </Grid>
+        <WrapPanel Grid.Row="2" Margin="0,4,0,0">
+          <Button Content="Install / Update Gameplay Features" Click="InstallLegacyRuntime_Click"/>
+          <Button Content="Controller Guide" Click="ControllerGuide_Click"/>
+          <Button Content="Gameplay Settings" Click="GameplaySettingsLegacy_Click"/>
+          <Button Content="Run Setup" Click="RunHammondSetup_Click"/>
+          <Button Content="Refresh Instances" Click="RefreshVersions_Click"/>
+        </WrapPanel>
+        <Grid Grid.Row="3" Margin="0,8,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <ComboBox x:Name="HammondVersionBox" IsTextSearchEnabled="False" SelectionChanged="HammondVersionBox_SelectionChanged"/>
+          <Button Grid.Column="1" Content="Launch Selected" Background="#FF8A7042" FontWeight="Bold" Click="LaunchSelectedVersion_Click"/>
+          <Button Grid.Column="2" Content="Open Folder" Click="OpenSelectedVersionFolder_Click"/>
+          <Button Grid.Column="3" Content="Refresh" Click="RefreshVersions_Click"/>
+        </Grid>
+        <TextBlock Grid.Row="4" x:Name="HammondVersionInfo" TextWrapping="Wrap" Foreground="#FFE4C28D" Margin="4,6,4,0" FontSize="11" Text="Set the package folder to list every installed version automatically."/>
+      </Grid>
+    </Border>
+
+    <!-- Row 3: health + live watch -->
+    <Border x:Name="HealthPanel" Grid.Row="3" Height="300" Background="#FF1B2822" BorderBrush="#FF486447" BorderThickness="1" CornerRadius="8" Padding="14">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock x:Name="HealthTitle" Text="Health Scan" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" Text="Target" VerticalAlignment="Center" Margin="16,0,4,0" Foreground="#FFB7C6B8"/>
+          <ComboBox Grid.Column="2" x:Name="HealthTargetBox" MaxWidth="380" HorizontalAlignment="Left" SelectionChanged="HealthTargetBox_SelectionChanged"/>
+          <Button Grid.Column="3" Content="Refresh Scan" Click="Refresh_Click"/>
+          <Button Grid.Column="4" x:Name="OpenReportButton" Content="Open Report" Click="OpenReport_Click"/>
+        </Grid>
+        <Grid Grid.Row="1" Margin="0,6,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <TextBox x:Name="StatusBox" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+          <Grid Grid.Column="2">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <TextBlock Text="Live crash watch" FontWeight="Bold" Margin="2,0,0,0" Foreground="#FFD2B06B"/>
+            <WrapPanel Grid.Row="1" Margin="0,4,0,4">
+              <Button x:Name="WatchLaunchButton" Content="Launch &amp; Watch Target" Background="#FF547E42" Click="LaunchAndWatch_Click"/>
+              <Button x:Name="WatchStartButton" Content="Watch" Click="WatchStart_Click"/>
+              <Button x:Name="WatchStopButton" Content="Stop" Click="WatchStop_Click"/>
+              <Button Content="Save Log" Click="SaveLiveLog_Click"/>
+              <Button Content="Clear Log" Click="ClearLiveLog_Click"/>
+            </WrapPanel>
+            <TextBox x:Name="LiveLogBox" Grid.Row="2" IsReadOnly="True" TextWrapping="NoWrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11"/>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <TextBlock Grid.Row="4" x:Name="FooterText" Margin="4,12,4,0" Foreground="#FF91A39B"/>
+  </Grid>
+  </ScrollViewer>
+</Window>

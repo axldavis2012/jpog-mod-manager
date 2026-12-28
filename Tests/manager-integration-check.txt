@@ -1,0 +1,34 @@
+PASS: Fresh install includes controller and defaults pricing OFF
+PASS: Original setup enables Mods UI
+PASS: Manager pricing ON round trip
+PASS: Manager pricing OFF round trip
+PASS: Existing DLL backup matches original
+PASS: Hammond features-only disables browser while preserving tuning/bindings
+PASS: Update preserves pricing preference and tuning
+PASS: ReShade and game Data remain unchanged
+PASS: Hash mismatch rejected before changing game files
+PASS: Failed write restores earlier changed files
+Fixtures retained: C:\Users\Axl Davis\AppData\Local\Temp\JPOGInstallerTests-fa79545012744b1a8f8ec80f5da125fa
+PASS: Detects actual x86 controller/HUD/tools exports in installed fixture
+PASS: Original launch automatically selects existing asset launcher
+PASS: Hammond launch bypasses asset loader even when present
+PASS: Features-only installation detected without enabling Mods
+PASS: Missing addon falls back to normal game without changing files
+PASS: Unknown or malformed input DLL is not mistaken for our addon
+PASS: Disabled addon components are reported as disabled
+READ-ONLY LIVE INSTALL DETECTION: E:\jurassic park
+Launch target: JPOGMods.exe.
+Asset launcher detected; Original JPOG launch uses it automatically.
+JPOG controller input hook detected: controller input enabled.
+In-game HUD detected and enabled; the game loads it through its input hook at startup.
+Pause/Undo/pricing tools detected and enabled.
+In-game Mods browser enabled by this installation's configuration.
+Detection checks files/exports/configuration only; it does not prove that hooks loaded or gameplay works.
+READ-ONLY LIVE INSTALL DETECTION: C:\Users\Axl Davis\Downloads\The_Legacy_Dream_-_30th_Anniversary_Celebration\The Legacy Dream - Jurassic Park\The Legacy Dream - Jurassic Park\TLD-JP
+Launch target: JPOGPlay.exe.
+Asset launcher detected; bypassed for Hammond gameplay mode.
+JPOG controller input hook detected: controller input enabled.
+In-game HUD detected and enabled; the game loads it through its input hook at startup.
+Pause/Undo/pricing tools detected and enabled.
+In-game Mods browser unavailable or disabled.
+Detection checks files/exports/configuration only; it does not prove that hooks loaded or gameplay works.

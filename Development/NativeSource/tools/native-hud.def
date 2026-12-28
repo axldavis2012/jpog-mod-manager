@@ -1,0 +1,4 @@
+LIBRARY JPOGNativeHUD
+EXPORTS
+    JPOGNativeHUDTick=_JPOGNativeHUDTick@0
+    JPOGNativeHUDReady=_JPOGNativeHUDReady@0

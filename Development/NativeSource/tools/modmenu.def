@@ -1,0 +1,7 @@
+LIBRARY JPOGModMenu
+EXPORTS
+    JPOGModMenuTick=_JPOGModMenuTick@0
+    JPOGModMenuKey=_JPOGModMenuKey@4
+    JPOGModMenuMouse=_JPOGModMenuMouse@4
+    JPOGModMenuInputFocus=_JPOGModMenuInputFocus@4
+    JPOGModMenuMovePointer=_JPOGModMenuMovePointer@8

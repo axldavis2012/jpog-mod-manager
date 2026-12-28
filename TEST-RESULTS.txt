@@ -1,0 +1,37 @@
+
+HAMMOND DREAM FEATURE MODE
+Selecting Hammond Dream and choosing Install / Update Gameplay Features sets
+ModBrowserEnabled=0. Mods UI, F8 browser access, and controller Mods shortcuts
+are disabled. The shared HUD DLL remains for Pause/Undo and native cursor input.
+No ZIP loader or game Data files are installed. Pricing is controlled through
+Gameplay Settings in this manager, independently of the disabled Mods panel.
+This does not establish that DLL hooks are supported by the total conversion.
+
+BETA TEST RESULTS - 2026-11-22
+- Controller mapping, DirectInput forwarding, click routing, native cursor
+  callback routing and focus-handoff automated tests passed.
+- Pricing logic: 12 checks passed. Native adapter fixture: 9 checks passed.
+- Four deterministic pricing exercises passed, including empty-park recovery,
+  guest turnover and retry cooldown. Known demand model reached mean fee
+  301.19 with mean guests 99.79/100 against a known full-attendance ceiling 300.
+  Those figures are from a model, not from JPOG gameplay.
+- Actual JPOG telemetry/logs previously recorded fee 200 to 190, and the
+  isolated park recorded 300 to 310 to 320. This confirms native fee changes,
+  not maximum attendance, maximum revenue, or correct long-term economics.
+  The isolated park had more guests than its deliberately reduced capacity;
+  that exercise cannot validate price optimization.
+- Ten manager installer/configuration checks passed: clean install defaults,
+  features-only mode, pricing on/off persistence, backups, preservation,
+  payload hash rejection and rollback.
+- Latest map/cursor/A/controller Mods behavior still needs physical-controller
+  sign-off. Corrected path Undo and Hammond feature compatibility remain
+  unverified in live gameplay. Distribute this package as a BETA.
+
+The existing Original JPOG asset-loader integration still needs JPOGMods.exe
+already installed in that game. The unfinished direct-ZIP VFS is not included.
+
+Optional integration update: seven additional automated detection/launch-policy checks pass, covering actual DLL export detection, normal fallback, loader preference, features-only behavior, invalid DLLs, and disabled settings. No new controller gameplay validation is claimed.
+
+Eight addon ZIP import checks passed (25 total installer/detection/import checks). Both root-level addon payloads and nested manager payloads are supported. Malformed, duplicate and oversized packages were rejected in disposable fixtures.
+
+All-in-one update: 29 installer/detection/import/embedded-resource checks passed. The same embedded files installed Original and Hammond fixture configurations without a Runtime folder beside the test program. Full gameplay verification is still pending.

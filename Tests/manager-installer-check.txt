@@ -1,0 +1,11 @@
+PASS: Fresh install includes controller and defaults pricing OFF
+PASS: Original setup enables Mods UI
+PASS: Manager pricing ON round trip
+PASS: Manager pricing OFF round trip
+PASS: Existing DLL backup matches original
+PASS: Hammond features-only disables browser while preserving tuning/bindings
+PASS: Update preserves pricing preference and tuning
+PASS: ReShade and game Data remain unchanged
+PASS: Hash mismatch rejected before changing game files
+PASS: Failed write restores earlier changed files
+Fixtures retained: C:\Users\Axl Davis\AppData\Local\Temp\JPOGInstallerTests-4156087e12e24e68ae247bccfc628069

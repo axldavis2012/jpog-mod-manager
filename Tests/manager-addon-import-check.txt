@@ -1,0 +1,26 @@
+PASS: Fresh install includes controller and defaults pricing OFF
+PASS: Original setup enables Mods UI
+PASS: Manager pricing ON round trip
+PASS: Manager pricing OFF round trip
+PASS: Existing DLL backup matches original
+PASS: Hammond features-only disables browser while preserving tuning/bindings
+PASS: Update preserves pricing preference and tuning
+PASS: ReShade and game Data remain unchanged
+PASS: Hash mismatch rejected before changing game files
+PASS: Failed write restores earlier changed files
+Fixtures retained: C:\Users\Axl Davis\AppData\Local\Temp\JPOGInstallerTests-6af30186ee93473c9bf8e80598fd9ad7
+PASS: Detects actual x86 controller/HUD/tools exports in installed fixture
+PASS: Original launch automatically selects existing asset launcher
+PASS: Hammond launch bypasses asset loader even when present
+PASS: Features-only installation detected without enabling Mods
+PASS: Missing addon falls back to normal game without changing files
+PASS: Unknown or malformed input DLL is not mistaken for our addon
+PASS: Disabled addon components are reported as disabled
+PASS: Recognizes standalone gameplay addon ZIP
+PASS: Addon ZIP installs supported files only without requiring manager/game loader
+PASS: Recognizes nested Runtime payload in combined manager ZIP
+PASS: Hammond ZIP import enables tools with Mods browser disabled
+PASS: Ordinary asset ZIP stays on existing mod import path
+PASS: Tampered addon rejected before modifying game files
+PASS: Duplicate ZIP names rejected
+PASS: Oversized addon payload rejected without changing game

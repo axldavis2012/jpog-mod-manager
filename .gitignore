@@ -1,0 +1,32 @@
+# ---- Build output ----
+/Development/Source/bin/
+/Development/Source/obj/
+/Development/NativeSource/controller/build/
+/Development/NativeSource/tools/build/
+/Development/**/*.exp
+/Development/**/*.lib
+/publish/
+/dist/
+*.pdb
+
+# ---- Visual Studio / OS junk ----
+.vs/
+*.user
+Thumbs.db
+.DS_Store
+
+# ---- Personal settings and runtime data ----
+/Data/
+/uploads/
+
+# ---- Separate release packages and unrelated working files ----
+/Mod Loaders/
+/bisect/
+/jwe2_bisect.py
+/JWE2-placement-notes.md
+/missing-mods-checklist.md
+/fg.ps1
+/susp.ps1
+/tree.ps1
+/JPOGModManager.exe
+*.pre-overlay-backup.exe

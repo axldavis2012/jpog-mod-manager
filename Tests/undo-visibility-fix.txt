@@ -1,0 +1,1 @@
+Fixed toolbar clipping: 52px buttons at 56px spacing. Pause/Undo bounds fit toolbar both with and without Mods. Updated DLL installed in both game folders. This verifies layout bounds and installed files; live appearance still needs checking.
